@@ -1,0 +1,7 @@
+# Lean 4 / Lake build caches and artifacts
+.lake/
+build/
+lake-packages/
+*.olean
+*.ilean
+*.trace

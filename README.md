@@ -33,6 +33,7 @@ The repository utilizes a hybrid structure separated by category to prevent spoi
 
 ```text
 ├── Problems without Solutions (1985-1994)/                  # Original Exam Sheets without Solutions
+│   ├── LEAN/                                               # Lean 4 formalizations & proofs
 │   ├── Tex/
 │   │   ├── 1985.tex
 │   │   └── ...
@@ -41,6 +42,7 @@ The repository utilizes a hybrid structure separated by category to prevent spoi
 │   │   └── ...
 │   │
 ├── Problems & Solutions (1995-Present)/                       # Original Exam Sheets with Solutions
+│   ├── LEAN/                                               # Lean 4 formalizations & proofs
 │   ├── TeX/
 │   │   ├── 1995.tex
 │   │   └── 1995s.tex
@@ -59,6 +61,18 @@ You can compile any individual file via your CLI:
 ```bash
 pdflatex 1995_problems.tex
 ```
+
+---
+## 🧮 Formal Proofs (`LEAN/` Folders)
+Both `Problems without Solutions (1985-1994)/LEAN/` and `Problems & Solutions (1995-Present)/LEAN/` are reserved for formal mathematical proofs written in [Lean 4](https://lean-lang.org/).
+
+To initialize a Lake project with Mathlib inside either `LEAN/` folder when starting formal proofs:
+```bash
+lake init putnam_proofs math
+lake exe cache get
+lake build
+```
+*(Build artifacts and `.lake/` caches are excluded from Git via `.gitignore`.)*
 
 ---
 ## ⚖️ Copyright & Attributions
