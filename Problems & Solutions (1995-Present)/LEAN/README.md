@@ -1,1 +1,0 @@
-# putnam_proofs
