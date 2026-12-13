@@ -17,7 +17,7 @@ The repository separates older problem-only papers from complete problem-and-sol
 
 | Timeline | Problems (`.tex`) | Problems (`.pdf`) | Solutions (`.tex`) | Solutions (`.pdf`) | Coverage |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1995 – 2026** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | Full Problems + Solutions |
+| **1995 – Present** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | Full Problems + Solutions |
 | **1985 – 1994** | ✅ Yes | ✅ Yes | ❌ *N/A* | ❌ *N/A* | Exam Statements Only |
 
 ---
@@ -33,15 +33,15 @@ The repository separates older problem-only papers from complete problem-and-sol
 │       ├── 1985.tex
 │       └── ... (through 1994.tex)
 │
-├── Problems & Solutions (1995-Present)/      # Exam sheets + solutions (1995–2025)
+├── Problems & Solutions (1995-Present)/      # Exam sheets + solutions (1995–Present)
 │   ├── PDF/
 │   │   ├── 1995.pdf
 │   │   ├── 1995s.pdf
-│   │   └── ... (through 2026.pdf, 2026s.pdf)
+│   │   └── ... (through YYYY.pdf, YYYYs.pdf)
 │   └── TeX/
 │       ├── 1995.tex
 │       ├── 1995s.tex
-│       └── ... (through 2026.tex, 2026s.tex)
+│       └── ... (through YYYY.tex, YYYYs.tex)
 │
 ├── LICENSE
 └── README.md
