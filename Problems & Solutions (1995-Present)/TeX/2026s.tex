@@ -1,0 +1,384 @@
+\documentclass[amssymb,twocolumn,pra,10pt,aps]{revtex4-1}
+\usepackage{mathptmx,amsmath,amsthm,hyperref}
+\usepackage{tikz}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}[lemma]{Corollary}
+\newtheorem*{lemma*}{Lemma}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\begin{document}
+
+\title{Solutions to the 87th William Lowell Putnam Mathematical Competition \\
+    Saturday, December 6, 2026}
+\author{Manjul Bhargava, Kiran Kedlaya, and Lenny Ng}
+\noaffiliation
+\maketitle
+
+\begin{itemize}
+\item[A1]
+There are $675$ such integers.
+
+Note that any difference 
+\begin{align*}
+&(3a-1)(3b-1)-(3a'-1)(3b'-1) \\
+&\quad =
+3(3ab-3a'b'+a'+b'-a-b)
+\end{align*}
+is a multiple of $3$. Conversely, any even
+multiple $6n$ of $3$ can be written as 
+\[
+6n = (3(n+1)-1)(3-1)-(3-1)
+(3-1),
+\] 
+while any odd multiple $6n-3$ of $3$ can be written as 
+\[
+6n-3 =
+(3(n+4)-1)(3-1)-(3\cdot 2-1)(3\cdot 2-1).
+\]
+It follows that the integers
+in $\{1,\dots,2026\}$ that are a difference of two elements of $S$ are
+precisely the multiples of $3$, and there are $\lfloor 2026/3\rfloor =
+675$ of these.
+
+\item[A2]
+There are $2^{11} - 22 = 2026$ such $11$-tuples.
+
+\noindent
+\textbf{First solution.}
+Since each ratio $e_i := \frac{x_i}{|x_i|}$ belongs to $\{\pm 1\}$, the set of tuples $\{e_i\}_{i=1}^{11}$ in question is contained in $\{\pm 1\}^{11}$. 
+It is clear that the constant tuples cannot occur: if the $x_i$ all have the same sign,
+then so does $x_1 + \cdots + x_{11}$. Moreover, for $j=1,\dots,10$, neither of the ``separated'' tuples
+\[
+e_i = \begin{cases} -1 & i \leq j \\
+1 & i > j, \end{cases} \qquad
+e_i = \begin{cases} 1 & i \leq j \\
+-1 & i > j \end{cases} \qquad
+\]
+cannot occur: for the former,
+this would give the contradiction
+\begin{align*}
+0 &= j(x_1 + \cdots + x_{11}) \\
+&= \sum_{i \leq j} (ix_i - (j-i)(-x_i)) + \sum_{i>j} (ix_i + (j-i)x_i) \\
+&< \sum_{i \leq j} ix_i + \sum_{i>j} i x_i = 0.
+\end{align*}
+As we have now excluded $2 = 2 \times 10 = 22$ triples,
+it remains only to show that any other triple $\{e_i\}_{i=1}^{11}$ can occur.
+For such a triple, we can find indices $i<j<k$ with $e_i = -e_j = e_k$;
+without loss of generality we may assume $e_i = e_k = 1, e_j = -1$.
+Set $S := \{1,\dots,11\} \setminus \{i,j,k\}$, fix arbitrary values $x_l$ with sign $e_l$ for $l \in S$, and set 
+\[
+a := -\sum_{l \in S} x_l, \qquad
+b := -\sum_{l \in S} lx_l;
+\]
+the system of equations we are trying to solve can now be written as
+\begin{align*}
+x_i + x_k &= a + (-x_j)\\
+ix_i + kx_k &= b + j(-x_j).
+\end{align*}
+For given $x_j$, we can solve for $x_i$ and $x_k$ to obtain
+\begin{align*}
+x_i &= \frac{(k-j) (-x_j) + ka - b}{k-i}, \\
+x_k &= \frac{(j-i) (-x_j) + b - ia}{k-i};
+\end{align*}
+for $-x_j$ sufficiently large, both $x_i$ and $x_k$ will be positive.
+
+\noindent
+\textbf{Second solution.}
+Partition $\{1,\dots,11\}$ into $P = \{i : x_i > 0\}$ and $N = \{i : x_i < 0\}$. The two given equations state that the positive weights $\{x_i\}_{i\in P}$ and $\{|x_j|\}_{j\in N}$ have the same total mass and the same center of mass:
+\[
+\sum_{i\in P} x_i = \sum_{j\in N} |x_j| = M, \quad \frac{1}{M}\sum_{i\in P} i x_i = \frac{1}{M}\sum_{j\in N} j |x_j|.
+\]
+As a single collection of positive weights varies through a nonempty set $S\subset\mathbb{R}$, the set of achievable centers of mass is $\{s\}$ if $S=\{s\}$, and the open interval $(\min S, \max S)$ if $|S|\geq 2$: any strictly positive average lies strictly between $\min S$ and $\max S$, and any point in $(\min S, \max S)$ is achieved by giving tiny weights to the intermediate points and balancing the remaining mass between $\min S$ and $\max S$.
+
+Since $P$ and $N$ are disjoint, their achievable center-of-mass sets intersect if and only if both are nonempty and neither lies completely to the left of the other (i.e., neither $\max P < \min N$ nor $\max N < \min P$). This excludes exactly the $2$ monochromatic patterns and the $2 \cdot 10 = 20$ separated patterns, matching the claimed count.
+
+\item[A3]
+ The given condition implies in particular that $f(x) \leq 1$ for all $x$. For any $t>0$, define $g(t) := \int_0^{\infty} f(x)e^{-tx}\,dx$. Note that the integral for $g(t)$ converges and $g(t) \leq 1/t$ for all $t$, since the integrand $f(x)e^{-tx}$ is bounded above by $e^{-tx}$ and $\int_0^\infty e^{-tx}\,dx = 1/t$. Moreover, by dominated convergence, $g$ is differentiable with
+$g'(t) = -\int_0^\infty xf(x)e^{-tx}\,dx$.
+For any $t>0$, we have
+\[
+\int_0^\infty \int_0^\infty f(x) e^{-tx}e^{-ty}\,dy\,dx = \int_0^\infty \int_0^\infty f(y) e^{-tx}e^{-ty}\,dy\,dx = \frac{g(t)}{t}
+\]
+by Fubini's Theorem, while a change of variables with $z=x+y$ yields
+\begin{align*}
+\int_0^\infty \int_0^\infty f(x+y) e^{-tx}e^{-ty}\,dy\,dx
+&= \int_0^\infty \int_0^z f(z)e^{-tz}\,dx\,dz \\
+&= \int_0^\infty zf(z)e^{-tz}\,dz = -g'(t).
+\end{align*}
+By the given inequality, it follows that
+\begin{align*}
+\frac{1}{t^2} &= \int_0^\infty \int_0^\infty e^{-tx}e^{-ty}\,dy\,dx \\
+& \geq \int_0^\infty \int_0^\infty (f(x)+f(y)+f(x+y))e^{-tx}e^{-ty}\,dy\,dx \\
+&= \frac{2g(t)-tg'(t)}{t}.
+\end{align*}
+Now define $h \colon (0,\infty) \to \mathbb{R}$ by
+$h(t) = \frac{3tg(t)-1}{t^3}$.
+Then
+$h'(t) = \frac{-6tg(t)+3t^2g'(t)+3}{t^4} \geq 0$ for all $t$, and thus $h$ is monotonically nondecreasing. Since $g(t) \leq 1/t$ as observed previously, we see that $h(t)$ is bounded above by $2/t^3$, which tends to $0$ as $t\to\infty$. It follows that $h(t) \leq 0$ for all $t$. In particular, $\int_0^\infty f(x)e^{-x}\,dx = \frac{h(1)+1}{3} \leq \frac{1}{3}$, as desired.
+
+\item[B1]
+The positive integers $n$ in question are those with $n \equiv 2 \pmod{4}$.
+
+The probability $P_n$ is equal to $\frac{1}{2^n} \sum_{k=0}^{\lfloor
+n/4\rfloor} {n\choose 4k}$. By
+the binomial theorem, we have
+\begin{align*}
+& (1+1)^n+(1+x)^n+(1+x^2)^n+(1+x^3)^n \\
+& = \sum_{k=0}^n {n\choose k}
+(1+x^k+x^{2k}+x^{3k}).
+\end{align*}
+If we set $x=i$ (the complex number), then $1+x^k+x^{2k}+x^{3k}$ is
+equal to $4$ if $k$ is a multiple of $4$ and $0$ otherwise; thus
+\[
+(1+1)^n+(1+i)^n+(1-1)^n+(1-i)^n = \sum_{k=0}^{\lfloor n/4\rfloor}
+4{n\choose 4k},
+\]
+and $P_n = \frac{1}{4}+\frac{1}{2^{n+2}}\left((1+i)^n+(1-i)^n\right)$.
+It follows that $P_n = 1/4$ if and only if $(1+i)^n+(1-i)^n = 0$, or $-1
+= \left( \frac{1+i}{1-i} \right)^n = i^n$; this last equation holds if
+and only if $n \equiv 2 \pmod{4}$.
+
+\item[B2]
+The pairs $(r,s)$ in question are those with $s=1$ or $r=s$.
+
+For all $n$, we have 
+\begin{align*}
+a_n &= 1+r^2+\cdots+r^{2n-2}, \\
+b_n &= 1+rs+\cdots+(rs)^{n-1}.
+\end{align*}
+If $r=s$, then $a_n=b_n$ for all $n$. If $s=1$, then $a_3 = 1+r^2+r^4 = (1-r+r^2)(1+r+r^2)$ is a multiple of $b_3 = 1+r+r^2$.
+It thus suffices to show that for $s>1$ and $r \neq s$, $b_n$ does not divide $a_n$ for any $n\geq 2$. We may further assume that $r>s$ since otherwise $a_n<b_n$ for all $n$.
+In particular $r > 1$, so we may write
+\[
+a_n = \frac{r^{2n}-1}{r^2-1}, \qquad
+b_n = \frac{(rs)^n-1}{rs-1}.
+\]
+ Now suppose by way of contradiction that $a_n=mb_n$ for some integer $m$; then
+\[
+m((rs)^n-1)(r^2-1) = (r^{2n}-1)(rs-1).
+\]
+Considering this equality mod $r^n$ yields
+\[
+m(1-r^2) \equiv 1-rs \pmod{r^n}.
+\]
+Define $n' = \lfloor n/2\rfloor$; then $r^{2n'+2} \equiv 0 \pmod{r^n}$, and hence multiplying both sides of the congruence by $1+r^2+\cdots+r^{2n'}$ gives
+\begin{align*}
+m &\equiv (1-rs)(1+r^2+\cdots+r^{2n'}) \\
+&\equiv 1+r(r-s)(1+r^2+\cdots+r^{2n'-2}) \pmod{r^n}.
+\end{align*}
+Write $k:=1+r(r-s)(1+r^2+\cdots+r^{2n'-2})$, so that $m \equiv k \pmod{r^n}$.
+We claim that $0<m<k<r^n$; this will contradict $m \equiv k \pmod{r^n}$ and complete the proof. 
+
+By inspection of the geometric series for $a_n$ and $b_n$, we see that $0 < m = a_n/b_n < (r/s)^{n-1} < r^n$. Also,
+\begin{align*}
+k &= r^{2n'}-rs+1-(rs-1)(r^2+r^4+\cdots+r^{2n'-2}) \\
+&< r^{2n'} \leq r^n. 
+\end{align*}
+Finally, note that $k>(r/s)^{n-1}$: for $n=2$ this holds because $k=1+r(r-s)>r>r/s$, while for $n \geq 3$ we have $(r-s)s^{n-1} \geq (r-s)s^2 \geq 2s(r-s) \geq r$ and thus
+$k>(r-s)r^{2n'-1} \geq (r-s)r^{n-2} \geq (r/s)^{n-1}$.
+Putting together these various bounds, we now have
+\[
+0 < m < (r/s)^{n-1} < k < r^n,
+\]
+and we are done.
+
+\item[B3]
+ For each $S$, let $v_S \in \mathbb{R}^n$ be the vector such that the $i$-th coordinate of $v_S$ is $1$ if $i\in S$ and $0$ otherwise. Let $f \colon \{1,\dots,n\} \to (0,\infty)$ be a function to be specified later and define $v := \sum_{S\in F} \frac{f(|S|)}{|S|}v_S$. Then for any $S,T$, $v_S \cdot v_T = |S\cap T|$ and so
+\begin{align*}
+|v|^2 &= \sum_{S} \frac{f(|S|)^2}{|S|} + \sum_{S
+\neq T} \frac{f(|S|)f(|T|)|S\cap T|}{|S||T|} \\
+&\leq \sum_{S} \frac{f(|S|)^2}{|S|} + \sum_{S
+\neq T} \frac{7f(|S|)f(|T|)}{9n} \\
+&= \sum_{S} f(|S|)^2 \left(\frac{1}{|S|}-\frac{7}{9n}\right) + \frac{7}{9n} \left(\sum_S f(|S|)\right)^2.
+\end{align*}
+Now set $f(k) = \left(\frac{1}{k}-\frac{7}{9n}\right)^{-1}>0$ for $1\leq k\leq n$, and write $C = \sum_S f(|S|)$. Then the above inequality simplifies to
+$|v|^2 \leq C+\frac{7C^2}{9n}$. On the other hand, since $C$ is the sum of the entries of $v$, Cauchy--Schwarz implies that
+$C^2 \leq n|v|^2$. Combining the inequalities, we conclude that $C \leq \frac{9n}{2}$.
+
+Now suppose that $|S|\geq 4$ for all $S$. Note that $f(k)>k$ for all $k$; since $\sum_S f(|S|)$ is bounded above by $\frac{9n}{2}$, at least half of the sets $S \in F$ must have size $4$. On the other hand, if $S,T\in F$ with $|S|=|T|=4$, then by the problem's given inequality, $|S\cap T| \leq \frac{112}{9n}$. If $n \geq 13$, then $\frac{112}{9n}<1$, and thus all size-$4$ sets in $F$ must be disjoint; this is impossible since there are at least $n/2$ size-$4$ sets. On the other hand, if $n \leq 12$, then $f(4) \geq \left( \frac{1}{4}-\frac{7}{9\cdot 12}\right)^{-1} = \frac{27}{5}$; then since $f(|S|) \geq f(4)$ for all $S$, we have
+$\frac{9n}{2} \geq C \geq nf(4) \geq \frac{27n}{5} > \frac{9n}{2}$, contradiction. We conclude that some $S \in F$ must have $|S|\leq 3$, as desired.
+
+\item[C1]
+There are $17751$ such quintuples.
+
+Note that
+\[
+(2!)^a (3!)^b (4!)^c (5!)^d (6!)^e = 2^{a+b+3c+3d+4e} 3^{b+c+d+2e} 5^{d+e},
+\]
+and thus $(2!)^a (3!)^b (4!)^c (5!)^d (6!)^e = 1$ if and only if
+$a+b+3c+3d+4e=b+c+d+2e=d+e =0$. These equalities hold if and only if
+$d=-e$, $a=-2c$, and $b+e = -c$. Since $d$ and $a$ are determined by
+$b,c,e$ via the first two equations, we see that the desired quintuples
+are in one-to-one correspondence with $(b,c,e)$ with $b+e=-c$, $-100\leq
+b\leq 100$, $-50\leq c\leq 50$, and $-100\leq e\leq 100$.
+
+For fixed $c$ with $0\leq c\leq 50$, the pairs $(b,e)$ satisfying $b+e=-
+c$ and $-100 \leq b,e\leq 100$ are $(-100,100-c),(-99,99-c),\dots,(100-
+c,-100)$: there are  $201-c$ of these. Similarly, for fixed $c$ with
+$-50\leq c\leq 0$, the number of $(b,e)$ satisfying $b+e=-c$ and
+$-100\leq b,e\leq 100$ is $201+c$. The desired number is thus $151+152+
+\cdots+200+201+200+\cdots+152+151 = 17751$.
+
+\item[C2]
+We will prove more generally that for any permutation $\sigma$ of $\{1,\dots,n\}$,
+we can choose $x$ so that
+\[
+\sin(x_{\sigma(1)}) < \sin(x_{\sigma(2)}) < \cdots < \sin(x_{\sigma(n)}).
+\]
+For this, it will suffice to prove that for any disjoint open intervals $I_1, \dots, I_n$ in $(0, \pi/2)$, we can choose $x$ so that $e^{r_j x} \in I_j$ for all $j$.
+Since this claim is now symmetric in the indices, we may assume without loss of generality that
+$r_1 < \cdots < r_n$.
+
+\noindent
+\textbf{First solution.}
+For $k=1,\dots,n$, define $f_k(x) := e^{r_k x}$ and
+let $\ell_k$ be the length of the interval $I_k$;
+then choose $\delta$ with $0 < \delta < \frac{\ell_k}{4n}$ for all $k$.
+We first observe that for each $k$,
+for sufficiently large $x$ we can choose a neighborhood $N_k(x)$ of $x$ such that the image $f_j(N_k(x))$ is an interval of size less than $\delta$ if $j<k$ and of size greater than $2\pi$ if $j \geq k$. (We need only consider $j = k-1$ and $j=k+1$. If $k=1,n$ then one of the constraints drops out and the claim is trivial. Otherwise, enforce that $f_{k+1}(N_k(x))$ has length $2\pi+\epsilon$ for some fixed $\epsilon > 0$ and note that as $x \to \infty$, the length of $f_{k-1}(N_k(x))$ decreases to 0.)
+
+Let $y_k$ be the center of the interval $I_k$.
+The values of $x$ for which $f_1(x) \pmod{2\pi} = y_1$ form an unbounded increasing sequence. For each sufficiently large value $x = x_1$, for $k = 2,\dots,n$ in succession
+we can choose a value $x_k \in N_k(x_{k-1})$ for which $f_k(x_k) = y_k$ (by the previous paragraph).
+Then for $x_1$ sufficiently large, $x_n$ has the property that $f_k(x_n) \in I_k$ for all $k$:
+we have
+\[
+f_k(x_n) - y_k = \sum_{j=k}^{n-1} (f_k(x_{j+1}) - f_k(x_j))
+\]
+and by the previous paragraph again, each summand is bounded in absolute value by $2\delta < \frac{\ell_k}{2n}$, so the total variation is at most $\ell_k/2$.
+This proves the claim.
+
+\noindent
+\textbf{Second solution.}
+Define the measure space $X := [0, 2\pi]^n$
+and define the function $f \colon \RR \to X$ by
+\[
+f(x) = (e^{r_1 x}, e^{r_2 x}, \dots, e^{r_n x}).
+\]
+We will prove the following equidistribution statement: for any continuous function $\chi$ on $X$, 
+\[
+\lim_{x \to \infty} x^{-1} \int_0^x (\chi \circ f)(t)\,dt = \int_X \chi\,d\mu_X.
+\]
+By taking a series of continuous functions converging pointwise to the indicator function $\chi$ of $I_1 \times \cdots \times I_n$, this will imply that
+\[
+\liminf_{x \to \infty} x^{-1} \int_0^x (\chi \circ f)(t)\,dt \geq \int_X \chi\,d\mu_X > 0
+\]
+which will yield the desired result.
+
+To prove the equidistribution theorem, we apply Weyl's theorem to reduce to the case where
+\[
+\chi(x_1,\dots,x_n) = e^{i(m_1 x_1 + \cdots + m_n x_n)}
+\]
+for some integers $m_1,\dots,m_n$. When $m_1 = \cdots = m_n = 0$ this becomes a vacuous assertion.
+Otherwise, by omitting indices we may reduce to the case where $m_n \neq 0$; then by negating all of the $m_j$ if necessary, we may assume that $m_n > 0$.
+Define the entire function $h$ on $\CC$ by
+\[
+h(z) = 1 + \sum_{k < n} (m_k/m_n) e^{-(r_n-r_k) z},
+\]
+so that the claim becomes
+\[
+\lim_{x \to \infty} x^{-1} \int_0^x \exp( i m_n e^{r_n t} h(t)) \,dt = 0.
+\]
+Since $r_n > r_k$ for $k < n$, $h(x+yi) \to 1$ as $x \to \infty$ uniformly in $y$.
+
+Using the fact that the integrand is entire,
+we now compute $ \int_0^x \exp( i m_n e^{r_n t} h(t)) \,dt$ using a polygonal contour of the form
+\[
+0 \to x_0 \to x_0+\frac{\pi}{2r_n} i \to x+\frac{\pi}{2r_n} i \to x.
+\]
+The contributions of the two vertical components are bounded uniformly over $x$.
+Along the horizontal component, we can rewrite the integrand as
+\[
+\exp\left(
+-m_n e^{r_n x}
+h\left(x + \tfrac{\pi}{2r_n} i\right)
+\right)
+\]
+to see that this integral is also bounded:
+for $x$ large, the magnitude of $h(x+\tfrac{\pi}{2r_n} i)$ is bounded above and below away from 0 and the argument is bounded away from $\pm \pi/2$, so the
+real part of $-m_n e^{r_n x}
+h\left(x + \tfrac{\pi}{2r_n} i \right)$ is bounded below by some positive constant times $-e^{r_n x}$.)
+ We deduce from this that $ \int_0^x \exp( i m_j e^{r_j t} h(t)) \,dt$  is actually uniformly in $x$, which implies the claim.
+
+\item[C3]
+
+We interpret the grid as a graph $T_n$ whose vertices are the points $(i, j, k) \in \mathbb{Z}_{\ge 0}^3$ with $i + j + k = n$; the three sides of the triangle correspond to the sets $S_1 = \{i = 0\}$, $S_2 = \{j = 0\}$, and $S_3 = \{k = 0\}$ of vertices.
+The black/white coloring divides $T_n$ into a disjoint union of monochromatic connected components (``components'' for short): these are the subsets $C$ such that every vertex in $C$ has the same color, all pairs of vertices in $C$ can be connected by a path that only passes through vertices in $C$, and no vertex of the same color outside $C$ can be connected to $C$ without passing through a vertex of the opposite color. 
+\begin{lemma*}
+There is a component that intersects each of $S_1, S_2, S_3$ nontrivially.
+\end{lemma*}
+\begin{proof}
+Suppose for contradiction that no component meets all three sides of $\Delta$.
+Label each vertex $v \in T_n$ by the smallest value $r \in \{1,2,3\}$ such that the component $C$ containing $v$ does not intersect $S_r$. Since each $v \in S_r$ is labeled with a value other than $r$, Sperner's lemma implies that there is a unit triangle whose vertices are labeled $1, 2, 3$ in some order. However, two of these three vertices must be labeled in the same color, say the vertices labeled 1 and 2. Since these vertices are adjacent, they belong to the \emph{same} component, which then intersects $S_1$ (thanks to the vertex labeled $1$) as well as $S_2$ and $S_3$ (thanks to the vertex labeled $2$), a contradiction.
+\end{proof}
+
+Now apply the previous lemma to choose a component $C$ containing some $v_r \in C \cap S_r$ for $r=1,2,3$, and let $C' \subseteq C$ be the smallest connected subgraph of $C$ containing $v_1, v_2, v_3$; then $C'$ consists of three paths from $v_1, v_2, v_3$ to some interior vertex $w = (w_1,w_2,w_3)$.
+Let $\ell_i$ be the length of the path from $v_i$ to $w$;
+since moving along an edge in $T_n$ changes each coordinate by at most 1, 
+we have $\ell_i \geq w_i$ and hence 
+\[
+\ell_1 + \ell_2 + \ell_3 \geq w_1 + w_2 + w_3 = n.
+\]
+Consequently, some two of the $\ell_i$ add up to at least $\lceil \frac{2n}{3}\rceil$,
+and the length of the path formed by sequencing these two paths together is one more than this sum.
+ 
+\noindent
+\textbf{Remark.}
+We describe a construction that shows that the lower bound of $\lceil 2n/3\rceil+1$ for the minimum length of a monochromatic path cannot be improved.
+Choose $a, b, c \in \{\lfloor n/3 \rfloor, \lceil n/3 \rceil\}$ with $a + b + c = n$, let
+\[ Y = \{i = a,\, j \le b\} \cup \{j = b,\, k \le c\} \cup \{k = c,\, i \le a\}, \]
+and color each vertex $v \in T_n$ by the parity of its graph distance $d(v, Y)$ to $Y$. Adjacent vertices of the same color must have the same distance to $Y$, so every monochromatic component lies in a single level set $\{d(v, Y) = d\}$. For $d = 0$, the component is the tree $Y$ with branch lengths $a, b, c$, whose longest path has length $n - \min(a, b, c) = \lceil \frac{2n}{3} \rceil$. For $d \ge 1$, $T_n \setminus Y$ splits into three non-adjacent regions; in $\{i < a,\, k > c\}$, we have $d = \min(a - i, k - c)$, so each level set is a bent path of length $(a - d) + b < a + b \le \lceil \frac{2n}{3} \rceil$. The same calculation works for the other two regions upon cyclically rotating $(i, j, k)$ and $(a, b, c)$. 
+
+\item[D1]
+We show that the series converges to $1$. 
+
+For $n \geq 1$, write $t_n := s_1+\dots+s_n$; then $t_1=1$ and $s_{n+1} = t_{n+1}-t_n$ for $n \geq 1$. The upper right corner of $Q_n$ is at $(t_n,s_n)$; since this is on $xy=1$, we have $t_n = 1/s_n$ for all $n$.
+ For any $n \geq 1$, we then have
+\[
+\sum_{i=1}^n s_is_{i+1}^2 = \sum_{i=1}^n \frac{t_{i+1}-t_i}{t_it_{i+1}} = \sum_{i=1}^n \left(\frac{1}{t_i}-\frac{1}{t_{i+1}}\right) = 1-\frac{1}{t_{n+1}}.
+\]
+To show that this sum converges to $1$ as $n\to\infty$, it suffices to show that $\lim_{n\to\infty} t_n = \infty$. Now since $\{t_n\}$ is a monotonically increasing sequence, either $\lim_{n\to\infty} t_n = \infty$ or $\lim_{n\to\infty} t_n = L$ for some $L$.
+ But in the latter case, taking the limit as $n\to\infty$ of the equation $t_n(t_n-t_{n-1})=1$ would give $0=1$, a contradiction. Thus $t_n\to\infty$ and we are done.
+
+\item[D2]
+ Write $k = 2^a b$ where $b$ is odd and $a \geq 0$; we will prove that $d = 2^{a+1}$. The desired result will follow: writing $\sigma(m)$ for the multiplicative function given by the sum of the positive integer divisors of $m$, we have
+\[
+\sigma(k) = \sigma(2^a)\sigma(b) = (2^{a+1}-1)\sigma(b) = (d-1)\sigma(b).
+\]
+
+Define the generating function $f(x) := \sum_{j=1}^\infty x^{j^2}$; then $\sum_{j\in\mathbb{Z}} x^{j^2} = 1+2f(x)$. If we define another generating function $g(x) := (1+2f(x))^k$, then $S_k(n)$ is precisely the coefficient of $x^n$ in $g(x)$, and thus
+\[
+S_k(n) = \sum_{j=1}^k 2^j{k\choose j}[x^n](f(x))^j.
+\]
+For any $j$, since $2^j{k\choose j} = \frac{2^{a+j}b}{j}{{k-1}\choose {j-1}}$ and the greatest power of $2$ dividing $j$ is strictly less than $2^j$, we see that $2^{a+1}$ must divide $2^j{k\choose j}$. It follows that $2^{a+1}$ divides $S_k(n)$ for all $n$. 
+On the other hand, since $S_k(1) = 2k = 2^{a+1}b$, we conclude that the greatest power of $2$ dividing $d$ is exactly $2^{a+1}$.
+
+It now suffices to prove that no odd prime divides $d$. Let $p$ be any odd prime, and let $p^e$ be the greatest power of $p$ dividing $k$: that is, $k = p^e \ell$ for some $\ell$ not divisible by $p$. Since every integer polynomial $h(x)$ satisfies $(h(x))^p \equiv h(x^p) \pmod{p}$, we have
+\[
+g(x) = (1+2f(x))^{p^e\ell} \equiv (1+2f(x^{p^e}))^\ell \pmod{p}.
+\]
+Now $S_k(p^e)$, which is the coefficient of $x^{p^e}$ in $g(x)$, must be congruent mod $p$ to the coefficient of $x^1$ in $(1+2f(x))^\ell$; but this is $2\ell$ since $f(x) = x+\cdots$. Since $\ell$ is not divisible by $p$, it follows that $S_k(p^e)$ and hence $d$ is not divisible by $p$. This is true for all odd primes $p$; we conclude that $d = 2^{a+1}$, as desired.
+
+\item[D3]
+
+For $n = 1$, there are no arrows and the first player loses immediately, so assume $n \ge 2$ and let $q = 1 - \frac{1}{n} = \frac{n-1}{n}$ be the probability that a given arrow is absent. Call a vertex \emph{losing} if the player to move from it has no winning strategy, and let $L \subseteq \{1, \dots, n\}$ be the set of losing vertices. Vertex $n$ is always losing, and each $i < n$ is losing if and only if it has no arrow to any losing vertex in $\{i+1, \dots, n\}$. 
+
+Setting $L_i = |L \cap \{i, \dots, n\}|$ (with $L_{n+1} = 0$), the arrows leaving $i$ are independent of the subgraph on $\{i+1, \dots, n\}$, so $\mathbb{P}(i \in L \mid L_{i+1}) = q^{L_{i+1}}$ for all $1 \le i \le n$. In particular, the first player loses with probability $\mathbb{P}(1 \in L) = \mathbb{E}[q^{L_2}]$. 
+
+For each $i \in \{2, \dots, n\}$, comparing $L_i$ and $L_{i+1}$ gives  
+\[ q^{-L_i}-q^{-L_{i+1}} = (q^{-1}-1)\,\mathbf{1}_{i \in L}\, q^{L_{i+1}}, \] 
+since both sides vanish when $i \notin L$ and equal $q^{-(L_{i+1}+1)} - q^{-L_{i+1}}$ when $i \in L$. Conditioning on $L_{i+1}$ yields $\mathbb{E}[\mathbf{1}_{i \in L}\, q^{-L_{i+1}} \mid L_{i+1}] = q^{L_{i+1}} q^{-L_{i+1}} = 1$, so taking expectations gives $\mathbb{E}[q^{-L_i} - q^{-L_{i+1}}] = q^{-1} - 1 = \frac{1}{n-1}$. 
+Summing over $i = 2, \dots, n$ telescopes to \[ \mathbb{E}[q^{-L_2}] - 1 = (n - 1) \cdot \frac{1}{n - 1} = 1, \] and therefore $\mathbb{E}[q^{-L_2}] = 2$. Finally, applying the Cauchy--Schwarz inequality to the positive random variables $q^{L_2/2}$ and $q^{-L_2/2}$ gives $\mathbb{E}[q^{L_2}]\,\mathbb{E}[q^{-L_2}] \ge 1$. Therefore, 
+\[ \mathbb{P}(1 \in L) = \mathbb{E}[q^{L_2}] \ge \frac{1}{\mathbb{E}[q^{-L_2}]} = \frac{1}{2}, \] 
+and so the first player has a winning strategy with probability at most $\frac{1}{2}$.
+
+\end{itemize}
+\end{document}
+
+
+
