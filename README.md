@@ -10,14 +10,14 @@ An unofficial, structured archive of the **William Lowell Putnam Mathematical Co
 
 The repository separates older problem-only papers from complete problem-and-solution sets to prevent spoilers and keep files organized chronologically by year:
 
-* **1995 – Present (1995–2025):** Complete sets with `.tex` and `.pdf` files for both Exam Problems (`YYYY`) and Solutions (`YYYYs`) — 31 years (62 `.tex` and 62 `.pdf` files).
+* **1995 – Present (1995–2026):** Complete sets with `.tex` and `.pdf` files for both Exam Problems (`YYYY`) and Solutions (`YYYYs`).
 * **1985 – 1994:** Exam Problems only in `.tex` and `.pdf` formats — 10 years (10 `.tex` and 10 `.pdf` files). Solutions are not included for this range.
 
 ### 📊 Format Availability Matrix
 
 | Timeline | Problems (`.tex`) | Problems (`.pdf`) | Solutions (`.tex`) | Solutions (`.pdf`) | Coverage |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1995 – 2025** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | Full Problems + Solutions |
+| **1995 – 2026** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | Full Problems + Solutions |
 | **1985 – 1994** | ✅ Yes | ✅ Yes | ❌ *N/A* | ❌ *N/A* | Exam Statements Only |
 
 ---
@@ -37,11 +37,11 @@ The repository separates older problem-only papers from complete problem-and-sol
 │   ├── PDF/
 │   │   ├── 1995.pdf
 │   │   ├── 1995s.pdf
-│   │   └── ... (through 2025.pdf, 2025s.pdf)
+│   │   └── ... (through 2026.pdf, 2026s.pdf)
 │   └── TeX/
 │       ├── 1995.tex
 │       ├── 1995s.tex
-│       └── ... (through 2025.tex, 2025s.tex)
+│       └── ... (through 2026.tex, 2026s.tex)
 │
 ├── LICENSE
 └── README.md
